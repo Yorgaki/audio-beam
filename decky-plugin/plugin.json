@@ -1,0 +1,10 @@
+{
+  "name": "AudioBeam",
+  "author": "George Nickbilliris",
+  "flags": [],
+  "publish": {
+    "tags": ["audio", "streaming"],
+    "description": "Stream Steam Deck audio to a Mac over the LAN, controllable from the Quick Access Menu in Game Mode.",
+    "image": ""
+  }
+}
