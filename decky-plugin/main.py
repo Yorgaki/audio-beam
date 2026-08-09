@@ -2,13 +2,9 @@ from __future__ import annotations
 
 import logging
 
-# decky-loader injects the plugin runtime helper module. Newer releases name it
-# `decky`; some older installs still expose it as `decky_plugin`. Support both
-# so the plugin doesn't hard-fail on an older loader version.
-try:
-    import decky
-except ImportError:  # pragma: no cover - depends on loader version
-    import decky_plugin as decky  # type: ignore
+# decky-loader injects this module into the plugin process at runtime -
+# it isn't a pip package, so it won't resolve outside an actual Decky install.
+import decky
 
 from backend.audio_pipeline import AudioPipeline
 from backend.control_server import ControlServer

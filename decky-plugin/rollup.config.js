@@ -1,3 +1,5 @@
-import rollupConfig from "@decky/rollup";
+import deckyPlugin from "@decky/rollup";
 
-export default rollupConfig;
+export default deckyPlugin({
+  // Add extra Rollup options here if needed
+});

@@ -6,11 +6,6 @@ import subprocess
 
 logger = logging.getLogger("audiobeam.audio_pipeline")
 
-# The Deck's PipeWire/pipewire-pulse session lives under the deck user (uid 1000),
-# but Decky Loader's plugin backend runs as root - pactl needs to be pointed at the
-# user session's runtime dir or it can't find the socket.
-DECK_USER_RUNTIME_DIR = "/run/user/1000"
-
 SAMPLE_RATE = 48000
 CHANNELS = 2
 SINK_NAME = "AudioBeamSink"
@@ -30,8 +25,12 @@ class AudioPipeline:
     libpipewire-module-rtp-sink is known to reject a null-sink's float32 monitor.
     """
 
-    def __init__(self, runtime_dir: str = DECK_USER_RUNTIME_DIR):
-        self._runtime_dir = runtime_dir
+    def __init__(self, runtime_dir: str | None = None):
+        # AudioBeam's plugin.json has no "root" flag, so decky-loader runs this
+        # process as the Deck user (not root) - os.getuid() is therefore
+        # already the right uid to find that user's PipeWire session socket
+        # under, without hardcoding SteamOS's usual uid 1000 for "deck".
+        self._runtime_dir = runtime_dir or f"/run/user/{os.getuid()}"
         self._loaded_module_ids: list[str] = []
         self._previous_default_sink: str | None = None
         self._local_playback = True
